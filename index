@@ -1,0 +1,2014 @@
+!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MPI LITNUM GENERATOR SD</title>
+  <!-- Google Fonts: Nunito & Plus Jakarta Sans untuk nuansa ceria namun profesional -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-blue: #2563EB;
+      --primary-blue-dark: #1D4ED8;
+      --primary-purple: #7C3AED;
+      --primary-purple-dark: #6D28D9;
+      --accent-yellow: #FACC15;
+      --accent-yellow-hover: #EAB308;
+      --accent-yellow-text: #713F12;
+      --bg-light: #F8FAFC;
+      --surface-white: #FFFFFF;
+      --text-dark: #1E293B;
+      --text-muted: #64748B;
+      --border-color: #E2E8F0;
+      --success: #10B981;
+      --danger: #EF4444;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-sm: 0 2px 8px rgba(30, 41, 59, 0.06);
+      --shadow-md: 0 8px 24px rgba(37, 99, 235, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3, h4, .brand-font {
+      font-family: 'Nunito', sans-serif;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-purple) 100%);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.25);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 900;
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    .nav-badge {
+      background: var(--accent-yellow);
+      color: var(--accent-yellow-text);
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .nav-menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: white;
+      padding: 0.45rem 0.85rem;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .nav-btn.active {
+      background: var(--accent-yellow);
+      color: var(--accent-yellow-text);
+      border-color: var(--accent-yellow);
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    /* MAIN CONTAINER */
+    .main-container {
+      max-width: 1140px;
+      width: 100%;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+      flex: 1;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* CARDS & HERO */
+    .card {
+      background: var(--surface-white);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #EFF6FF 0%, #F5F3FF 100%);
+      border: 2px solid #DDD6FE;
+      border-radius: 24px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+
+    .hero-title {
+      font-size: 2.25rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 0 auto 1.75rem auto;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.35rem;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+      color: white;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
+    }
+
+    .btn-yellow {
+      background: var(--accent-yellow);
+      color: var(--accent-yellow-text);
+      box-shadow: 0 4px 12px rgba(234, 179, 8, 0.25);
+    }
+
+    .btn-yellow:hover:not(:disabled) {
+      background: var(--accent-yellow-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: white;
+      color: var(--primary-blue);
+      border: 2px solid var(--primary-blue);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: #EFF6FF;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: white;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+    }
+
+    .btn-sm {
+      padding: 0.45rem 0.85rem;
+      font-size: 0.85rem;
+      border-radius: 8px;
+    }
+
+    /* GRID & FORMS */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+      color: var(--text-dark);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.65rem 0.9rem;
+      border: 1.5px solid var(--border-color);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      background: #FFFFFF;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-purple);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 85px;
+    }
+
+    /* SECTION HEADERS */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid #F1F5F9;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary-blue-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* BADGES & TAGS */
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.65rem;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .tag-blue { background: #DBEAFE; color: #1E40AF; }
+    .tag-purple { background: #EDE9FE; color: #5B21B6; }
+    .tag-yellow { background: #FEF9C3; color: #854D0E; }
+    .tag-green { background: #D1FAE5; color: #065F46; }
+
+    /* QUESTION BUILDER CARD */
+    .q-builder-card {
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-left: 6px solid var(--primary-purple);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .q-builder-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .option-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* PACKAGE CARDS */
+    .pkg-card {
+      background: white;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.2s;
+    }
+
+    .pkg-card:hover {
+      border-color: var(--primary-purple);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+
+    /* STUDENT QUIZ MODE */
+    .quiz-nav-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .q-num-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 2px solid var(--border-color);
+      background: white;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .q-num-btn.current {
+      border-color: var(--primary-blue);
+      background: var(--primary-blue);
+      color: white;
+    }
+
+    .q-num-btn.answered {
+      background: #D1FAE5;
+      border-color: var(--success);
+      color: #065F46;
+    }
+
+    .q-num-btn.current.answered {
+      background: var(--primary-purple);
+      border-color: var(--primary-purple);
+      color: white;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 12px;
+      background: #E2E8F0;
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 0.75rem 0;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary-blue), var(--primary-purple));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .student-option-label {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      margin-bottom: 0.65rem;
+      cursor: pointer;
+      background: white;
+      transition: all 0.15s;
+    }
+
+    .student-option-label:hover {
+      border-color: var(--primary-blue);
+      background: #EFF6FF;
+    }
+
+    .stimulus-panel {
+      background: #FEFCE8;
+      border: 1.5px solid #FDE047;
+      border-left: 5px solid #EAB308;
+      padding: 1rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      white-space: pre-wrap;
+    }
+
+    /* TABLE */
+    .table-responsive {
+      overflow-x: auto;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    table.data-table th {
+      background: #EFF6FF;
+      color: var(--primary-blue-dark);
+      font-weight: 800;
+      text-align: left;
+      padding: 0.75rem;
+      border-bottom: 2px solid #BFDBFE;
+    }
+
+    table.data-table td {
+      padding: 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    /* LOADING OVERLAY & TOAST */
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      color: white;
+    }
+
+    .spinner {
+      width: 52px;
+      height: 52px;
+      border: 5px solid rgba(255, 255, 255, 0.25);
+      border-top-color: var(--accent-yellow);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-bottom: 1rem;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .toast {
+      padding: 0.9rem 1.25rem;
+      border-radius: 12px;
+      color: white;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      animation: slideIn 0.3s ease;
+      max-width: 360px;
+    }
+
+    .toast-success { background: #059669; }
+    .toast-error { background: #DC2626; }
+    .toast-info { background: #2563EB; }
+
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 5000;
+      padding: 1rem;
+    }
+
+    .modal-box {
+      background: white;
+      border-radius: 20px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border-color);
+      background: white;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero-title { font-size: 1.65rem; }
+      .nav-container { flex-direction: column; align-items: flex-start; }
+      .nav-menu { width: 100%; overflow-x: auto; padding-bottom: 4px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOADING OVERLAY -->
+  <div id="loadingOverlay" class="loading-overlay">
+    <div class="spinner"></div>
+    <div id="loadingText" style="font-weight: 700; font-size: 1.1rem;">Memproses data...</div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- MODAL PREVIEW / KODE EDIT -->
+  <div id="appModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="section-header">
+        <h3 id="modalTitle" class="section-title">Informasi</h3>
+        <button class="btn btn-sm btn-outline" onclick="closeModal()">✕ Tutup</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand" onclick="switchTab('beranda')">
+        <span>🚀 MPI LITNUM</span>
+        <span class="nav-badge">SD</span>
+      </div>
+      <div class="nav-menu">
+        <button class="nav-btn active" data-tab="beranda" onclick="switchTab('beranda')">🏠 Beranda</button>
+        <button class="nav-btn" data-tab="identitas" onclick="switchTab('identitas')">👩‍🏫 Identitas Guru</button>
+        <button class="nav-btn" data-tab="generator" onclick="switchTab('generator')">✨ Generator Soal</button>
+        <button class="nav-btn" data-tab="publik" onclick="switchTab('publik')">🌐 Paket Publik</button>
+        <button class="nav-btn" data-tab="siswa" onclick="switchTab('siswa')">🎓 Mode Siswa</button>
+        <button class="nav-btn" data-tab="hasil" onclick="switchTab('hasil')">📊 Hasil Belajar</button>
+        <button class="nav-btn" data-tab="ekspor" onclick="switchTab('ekspor')">🖨️ Ekspor PDF</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-container">
+
+    <!-- 1. BERANDA -->
+    <section id="view-beranda" class="view-section active">
+      <div class="hero-card">
+        <span class="tag tag-yellow" style="margin-bottom: 0.75rem;">Kurikulum Merdeka &bull; Literasi & Numerasi SD</span>
+        <h1 class="hero-title">MPI LITNUM GENERATOR SD</h1>
+        <p class="hero-subtitle">
+          Platform Multimedia Pembelajaran Interaktif untuk membantu Guru Sekolah Dasar menyusun soal berbasis stimulus literasi & numerasi, berbagi paket soal antar guru, menyelenggarakan kuis interaktif siswa, hingga mencetak naskah soal PDF otomatis.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="startCreateFlow()">✨ Buat Paket Soal Baru</button>
+          <button class="btn btn-yellow" onclick="switchTab('publik')">🌐 Jelajahi Paket Publik</button>
+          <button class="btn btn-outline" onclick="switchTab('siswa')">🎓 Masuk Mode Siswa</button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3 style="color: var(--primary-blue); margin-bottom: 0.5rem;">📝 4 Tipe Soal AKM/Litnum</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">Mendukung Pilihan Ganda, Pilihan Ganda Kompleks, Isian Singkat, dan Uraian lengkap dengan stimulus bacaan & indikator.</p>
+        </div>
+        <div class="card">
+          <h3 style="color: var(--primary-purple); margin-bottom: 0.5rem;">🎮 Kuis Interaktif Siswa</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">Siswa dapat langsung mengerjakan paket soal melalui HP/Laptop dengan navigasi nomor soal, koreksi otomatis, dan pembahasan.</p>
+        </div>
+        <div class="card">
+          <h3 style="color: #B45309; margin-bottom: 0.5rem;">📄 Cetak PDF & Google Drive</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">Ekspor naskah soal siap cetak, kunci jawaban saja, atau soal beserta pembahasan langsung tersimpan rapi ke Google Drive.</p>
+        </div>
+      </div>
+
+      <!-- Akses Cepat Edit Paket Milik Guru -->
+      <div class="card">
+        <div class="section-header">
+          <h3 class="section-title">🔑 Kelola / Edit Paket Soal Saya</h3>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">
+          Sudah pernah membuat paket soal? Masukkan <b>ID Paket</b> dan <b>Kode Edit</b> Anda untuk memperbarui atau menghapus paket.
+        </p>
+        <div class="grid-3">
+          <div class="form-group">
+            <label class="form-label">ID Paket (Contoh: PKT-XXXXXX)</label>
+            <input type="text" id="editLookupId" class="form-control" placeholder="PKT-XXXXXX">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Kode Edit (6 Digit)</label>
+            <input type="text" id="editLookupCode" class="form-control" placeholder="123456">
+          </div>
+          <div class="form-group" style="display: flex; align-items: flex-end; gap: 0.5rem;">
+            <button class="btn btn-primary" onclick="loadPackageForEdit()">✏️ Muat untuk Edit</button>
+            <button class="btn btn-danger" onclick="confirmDeletePackage()">🗑️ Hapus</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. IDENTITAS GURU -->
+    <section id="view-identitas" class="view-section">
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">👩‍🏫 Identitas Guru & Mata Pelajaran</h2>
+          <span class="tag tag-purple">Langkah 1 dari 2</span>
+        </div>
+        <p style="color: var(--text-muted); margin-bottom: 1.25rem; font-size: 0.92rem;">
+          Silakan lengkapi data identitas pembelajaran di bawah ini sebelum menyusun butir soal pada Generator Paket Soal.
+        </p>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Nama Lengkap Guru *</label>
+            <input type="text" id="idtNamaGuru" class="form-control" placeholder="Contoh: Siti Aminah, S.Pd.">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nama Sekolah (SD/MI) *</label>
+            <input type="text" id="idtSekolah" class="form-control" placeholder="Contoh: SDN 01 Nusantara">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Kelas *</label>
+            <select id="idtKelas" class="form-control" onchange="autoSyncFase()">
+              <option value="">-- Pilih Kelas --</option>
+              <option value="1">Kelas 1</option>
+              <option value="2">Kelas 2</option>
+              <option value="3">Kelas 3</option>
+              <option value="4">Kelas 4</option>
+              <option value="5">Kelas 5</option>
+              <option value="6">Kelas 6</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Fase Kurikulum Merdeka *</label>
+            <select id="idtFase" class="form-control">
+              <option value="">-- Pilih Fase --</option>
+              <option value="A">Fase A (Kelas 1 - 2)</option>
+              <option value="B">Fase B (Kelas 3 - 4)</option>
+              <option value="C">Fase C (Kelas 5 - 6)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Semester *</label>
+            <select id="idtSemester" class="form-control">
+              <option value="1 (Ganjil)">Semester 1 (Ganjil)</option>
+              <option value="2 (Genap)">Semester 2 (Genap)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mata Pelajaran / Fokus *</label>
+            <select id="idtMapel" class="form-control">
+              <option value="Literasi Bahasa Indonesia">Literasi (Bahasa Indonesia)</option>
+              <option value="Numerasi Matematika">Numerasi (Matematika)</option>
+              <option value="IPAS (Ilmu Pengetahuan Alam & Sosial)">IPAS</option>
+              <option value="Pendidikan Pancasila">Pendidikan Pancasila</option>
+              <option value="Tematik Literasi & Numerasi">Tematik Literasi & Numerasi</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Materi Pokok / Topik Pembelajaran *</label>
+          <input type="text" id="idtMateri" class="form-control" placeholder="Contoh: Memahami Teks Informasi dan Operasi Hitung Pecahan">
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+          <button class="btn btn-primary" onclick="saveIdentityAndProceed()">Simpan Identitas & Lanjut Buat Soal ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. GENERATOR PAKET SOAL -->
+    <section id="view-generator" class="view-section">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" id="genSectionTitle">✨ Generator Paket Soal</h2>
+            <div id="genIdentitySummary" style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">
+              Identitas belum diisi. <a href="#" onclick="switchTab('identitas');return false;">Isi Identitas Guru</a>
+            </div>
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <button id="btnCancelEdit" class="btn btn-sm btn-danger" style="display:none;" onclick="resetGeneratorMode()">Batal Edit</button>
+            <button class="btn btn-sm btn-outline" onclick="previewCurrentPackage()">👁️ Pratinjau Paket</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Judul Paket Soal *</label>
+            <input type="text" id="pkgJudul" class="form-control" placeholder="Contoh: Asesmen Formatif Literasi Cerita Rakyat">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Visibilitas Paket</label>
+            <select id="pkgPublic" class="form-control">
+              <option value="true">🌐 Publik (Bagikan ke guru lain di menu Paket Publik)</option>
+              <option value="false">🔒 Privat (Hanya diakses dengan ID Paket)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Deskripsi / Petunjuk Pengerjaan Paket</label>
+          <textarea id="pkgDeskripsi" class="form-control" rows="2" placeholder="Contoh: Bacalah setiap teks stimulus dengan saksama sebelum menjawab pertanyaan."></textarea>
+        </div>
+      </div>
+
+      <!-- DAFTAR BUTIR SOAL -->
+      <div id="questionsContainer"></div>
+
+      <div class="card" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; background: #EFF6FF; border-color: #BFDBFE;">
+        <button class="btn btn-yellow" onclick="addQuestionCard()">➕ Tambah Butir Soal Baru</button>
+        <div style="display: flex; gap: 0.75rem;">
+          <button class="btn btn-outline" onclick="previewCurrentPackage()">👁️ Pratinjau</button>
+          <button class="btn btn-primary" onclick="submitPackage()">💾 Simpan Paket Soal</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PAKET PUBLIK -->
+    <section id="view-publik" class="view-section">
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">🌐 Eksplorasi Paket Soal Publik</h2>
+          <button class="btn btn-sm btn-outline" onclick="loadPublicPackages()">🔄 Muat Ulang</button>
+        </div>
+
+        <!-- FILTER -->
+        <div class="grid-3" style="background: #F8FAFC; padding: 1rem; border-radius: 12px; margin-bottom: 1.5rem;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Filter Kelas</label>
+            <select id="filterKelas" class="form-control" onchange="applyPublicFilters()">
+              <option value="">Semua Kelas</option>
+              <option value="1">Kelas 1</option>
+              <option value="2">Kelas 2</option>
+              <option value="3">Kelas 3</option>
+              <option value="4">Kelas 4</option>
+              <option value="5">Kelas 5</option>
+              <option value="6">Kelas 6</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Filter Fase</label>
+            <select id="filterFase" class="form-control" onchange="applyPublicFilters()">
+              <option value="">Semua Fase</option>
+              <option value="A">Fase A</option>
+              <option value="B">Fase B</option>
+              <option value="C">Fase C</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Filter Mata Pelajaran</label>
+            <input type="text" id="filterMapel" class="form-control" placeholder="Ketik mapel / judul..." onkeyup="applyPublicFilters()">
+          </div>
+        </div>
+
+        <div id="publicPackagesGrid" class="grid-2">
+          <p style="color: var(--text-muted);">Memuat daftar paket publik...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MODE SISWA -->
+    <section id="view-siswa" class="view-section">
+      <!-- STEP 1: FORM MASUK SISWA -->
+      <div id="studentLobby" class="card" style="max-width: 600px; margin: 0 auto;">
+        <div class="section-header">
+          <h2 class="section-title">🎓 Ruang Ujian Interaktif Siswa</h2>
+        </div>
+        <p style="color: var(--text-muted); margin-bottom: 1.25rem; font-size: 0.92rem;">
+          Masukkan ID Paket Soal yang diberikan oleh Bapak/Ibu Guru, lalu isi nama dan kelasmu untuk mulai mengerjakan.
+        </p>
+
+        <div class="form-group">
+          <label class="form-label">ID Paket Soal *</label>
+          <input type="text" id="stuIdPaket" class="form-control" placeholder="Contoh: PKT-A1B2C3">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nama Lengkap Siswa *</label>
+          <input type="text" id="stuNama" class="form-control" placeholder="Masukkan nama lengkapmu">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Kelas *</label>
+          <input type="text" id="stuKelas" class="form-control" placeholder="Contoh: 4A">
+        </div>
+
+        <button class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;" onclick="startStudentQuiz()">🚀 Mulai Mengerjakan Soal</button>
+      </div>
+
+      <!-- STEP 2: AREA PENGERJAAN SOAL -->
+      <div id="studentQuizArea" style="display: none;">
+        <div class="card">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;">
+            <div>
+              <h3 id="quizPkgTitle" style="color: var(--primary-blue-dark);">Judul Paket</h3>
+              <span id="quizStudentMeta" style="font-size: 0.85rem; color: var(--text-muted);">Siswa: -</span>
+            </div>
+            <span id="quizProgressText" class="tag tag-purple">Progres: 0 / 0</span>
+          </div>
+
+          <div class="progress-bar-wrap">
+            <div id="quizProgressBar" class="progress-bar-fill"></div>
+          </div>
+
+          <!-- Navigasi Nomor Soal -->
+          <div id="quizNavGrid" class="quiz-nav-grid"></div>
+        </div>
+
+        <!-- Kontainer Soal Aktif -->
+        <div class="card" id="quizQuestionBox"></div>
+
+        <!-- Tombol Navigasi Bawah -->
+        <div class="card" style="display: flex; justify-content: space-between; align-items: center;">
+          <button id="btnQuizPrev" class="btn btn-outline" onclick="navigateQuiz(-1)">⬅️ Sebelumnya</button>
+          <button id="btnQuizNext" class="btn btn-primary" onclick="navigateQuiz(1)">Berikutnya ➡️</button>
+          <button id="btnQuizFinish" class="btn btn-success" style="display: none;" onclick="finishStudentQuiz()">✅ Selesai & Lihat Nilai</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: HASIL & PEMBAHASAN SISWA -->
+      <div id="studentResultArea" style="display: none;">
+        <div class="hero-card" style="padding: 2rem;">
+          <span class="tag tag-green">Pengerjaan Selesai!</span>
+          <h2 style="margin-top: 0.5rem; color: var(--primary-blue-dark);">Nilai Akhir Kamu</h2>
+          <div id="resScoreBig" style="font-size: 3.5rem; font-weight: 900; color: var(--primary-purple); margin: 0.5rem 0;">100</div>
+          <p id="resSummaryText" style="font-weight: 600; color: var(--text-dark);"></p>
+          <div style="margin-top: 1.5rem;">
+            <button class="btn btn-primary" onclick="resetStudentMode()">🔄 Kerjakan Paket Lain</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="section-title" style="margin-bottom: 1rem;">📖 Rekap Jawaban & Pembahasan</h3>
+          <div id="resReviewList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. HASIL BELAJAR -->
+    <section id="view-hasil" class="view-section">
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">📊 Rekapitulasi Hasil Belajar Siswa</h2>
+          <button class="btn btn-sm btn-outline" onclick="loadStudentResults()">🔄 Segarkan Data</button>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 1rem;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Filter Berdasarkan ID Paket (Opsional)</label>
+            <div style="display: flex; gap: 0.5rem;">
+              <input type="text" id="filterHasilPaket" class="form-control" placeholder="Kosongkan untuk melihat semua hasil">
+              <button class="btn btn-primary" onclick="loadStudentResults()">Cari</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama Siswa</th>
+                <th>Kelas</th>
+                <th>Nama Paket (ID)</th>
+                <th>Benar / Salah</th>
+                <th>Skor</th>
+                <th>Waktu Pengerjaan</th>
+              </tr>
+            </thead>
+            <tbody id="resultsTableBody">
+              <tr><td colspan="7" style="text-align:center; color: var(--text-muted);">Klik Muat Data untuk menampilkan hasil belajar.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. EKSPOR PDF -->
+    <section id="view-ekspor" class="view-section">
+      <div class="card" style="max-width: 720px; margin: 0 auto;">
+        <div class="section-header">
+          <h2 class="section-title">🖨️ Ekspor Naskah Soal ke PDF</h2>
+        </div>
+        <p style="color: var(--text-muted); margin-bottom: 1.25rem; font-size: 0.92rem;">
+          Cetak paket soal menjadi dokumen PDF siap unduh yang otomatis tersimpan di Google Drive Anda.
+        </p>
+
+        <div class="form-group">
+          <label class="form-label">Masukkan ID Paket Soal *</label>
+          <input type="text" id="exportIdPaket" class="form-control" placeholder="Contoh: PKT-A1B2C3">
+        </div>
+
+        <div class="grid-3" style="margin-top: 1.5rem;">
+          <button class="btn btn-primary" onclick="triggerExportPdf('SOAL_SAJA')">
+            📄 Cetak Soal Saja
+          </button>
+          <button class="btn btn-yellow" onclick="triggerExportPdf('KUNCI_SAJA')">
+            🔑 Cetak Kunci Jawaban
+          </button>
+          <button class="btn btn-success" onclick="triggerExportPdf('SOAL_DAN_KUNCI')">
+            📚 Cetak Soal & Kunci
+          </button>
+        </div>
+
+        <div id="exportResultBox" style="display: none; margin-top: 1.5rem; padding: 1.25rem; background: #ECFDF5; border: 1.5px solid #6EE7B7; border-radius: 12px;">
+          <h4 style="color: #065F46; margin-bottom: 0.5rem;">✅ Dokumen PDF Berhasil Dibuat!</h4>
+          <p id="exportFileName" style="font-size: 0.9rem; margin-bottom: 0.85rem;"></p>
+          <a id="exportDownloadLink" href="#" target="_blank" class="btn btn-success btn-sm">📥 Buka / Unduh PDF dari Google Drive</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <b>MPI LITNUM GENERATOR SD</b> &copy; 2026 &bull; Media Pembelajaran Interaktif Literasi & Numerasi Sekolah Dasar
+  </footer>
+
+  <script>
+    // ==========================================
+    // STATE MANAGEMENT APLIKASI
+    // ==========================================
+    let appState = {
+      identitas: {
+        namaGuru: '',
+        sekolah: '',
+        kelas: '',
+        fase: '',
+        semester: '1 (Ganjil)',
+        mapel: 'Literasi Bahasa Indonesia',
+        materi: ''
+      },
+      questions: [],
+      editMode: {
+        active: false,
+        idPaket: '',
+        kodeEdit: ''
+      },
+      publicPackagesCache: [],
+      studentSession: {
+        paket: null,
+        questions: [],
+        namaSiswa: '',
+        kelasSiswa: '',
+        currentIndex: 0,
+        answers: {} // index -> jawaban siswa
+      }
+    };
+
+    // Inisialisasi saat halaman dimuat
+    document.addEventListener('DOMContentLoaded', () => {
+      // Tambahkan 1 kerangka soal default di Generator
+      addQuestionCard();
+    });
+
+    // ==========================================
+    // UI HELPERS (NAVIGATION, LOADING, TOAST)
+    // ==========================================
+    function switchTab(tabName) {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+
+      const targetSec = document.getElementById('view-' + tabName);
+      if (targetSec) targetSec.classList.add('active');
+
+      const targetBtn = document.querySelector(`.nav-btn[data-tab="${tabName}"]`);
+      if (targetBtn) targetBtn.classList.add('active');
+
+      // Auto-load data saat tab tertentu dibuka
+      if (tabName === 'publik') {
+        loadPublicPackages();
+      } else if (tabName === 'hasil') {
+        loadStudentResults();
+      } else if (tabName === 'generator') {
+        updateIdentitySummaryUI();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showLoading(text = 'Memproses data...') {
+      document.getElementById('loadingText').innerText = text;
+      document.getElementById('loadingOverlay').style.display = 'flex';
+    }
+
+    function hideLoading() {
+      document.getElementById('loadingOverlay').style.display = 'none';
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `toast toast-${type}`;
+      toast.innerText = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    }
+
+    function openModal(title, htmlContent) {
+      document.getElementById('modalTitle').innerText = title;
+      document.getElementById('modalBody').innerHTML = htmlContent;
+      document.getElementById('appModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('appModal').style.display = 'none';
+    }
+
+    // ==========================================
+    // 1 & 2. ALUR IDENTITAS GURU
+    // ==========================================
+    function startCreateFlow() {
+      if (!appState.identitas.namaGuru) {
+        switchTab('identitas');
+        showToast('Silakan isi Identitas Guru terlebih dahulu.', 'info');
+      } else {
+        switchTab('generator');
+      }
+    }
+
+    function autoSyncFase() {
+      const kelas = document.getElementById('idtKelas').value;
+      const faseEl = document.getElementById('idtFase');
+      if (kelas === '1' || kelas === '2') faseEl.value = 'A';
+      else if (kelas === '3' || kelas === '4') faseEl.value = 'B';
+      else if (kelas === '5' || kelas === '6') faseEl.value = 'C';
+    }
+
+    function saveIdentityAndProceed() {
+      const namaGuru = document.getElementById('idtNamaGuru').value.trim();
+      const sekolah = document.getElementById('idtSekolah').value.trim();
+      const kelas = document.getElementById('idtKelas').value;
+      const fase = document.getElementById('idtFase').value;
+      const semester = document.getElementById('idtSemester').value;
+      const mapel = document.getElementById('idtMapel').value;
+      const materi = document.getElementById('idtMateri').value.trim();
+
+      if (!namaGuru || !sekolah || !kelas || !fase || !materi) {
+        showToast('Mohon lengkapi semua kolom Identitas Guru yang bertanda (*)!', 'error');
+        return;
+      }
+
+      appState.identitas = { namaGuru, sekolah, kelas, fase, semester, mapel, materi };
+      updateIdentitySummaryUI();
+      showToast('Identitas guru berhasil disimpan!', 'success');
+      switchTab('generator');
+    }
+
+    function updateIdentitySummaryUI() {
+      const idt = appState.identitas;
+      const el = document.getElementById('genIdentitySummary');
+      if (idt.namaGuru) {
+        el.innerHTML = `<b>${idt.namaGuru}</b> (${idt.sekolah}) &bull; Kelas ${idt.kelas} (Fase ${idt.fase}) &bull; ${idt.mapel} &bull; Materi: <i>${idt.materi}</i>`;
+      } else {
+        el.innerHTML = `<span style="color:#DC2626;font-weight:700;">⚠️ Identitas Guru belum diisi!</span> <a href="#" onclick="switchTab('identitas');return false;">Klik di sini untuk mengisi</a>`;
+      }
+    }
+
+    // ==========================================
+    // 3. GENERATOR PAKET SOAL
+    // ==========================================
+    function addQuestionCard(prefillData = null) {
+      const qObj = prefillData || {
+        jenis: 'PG',
+        stimulus: '',
+        pertanyaan: '',
+        opsi: ['', '', '', ''],
+        kunci: 'A',
+        pembahasan: '',
+        indikator: '',
+        kesulitan: 'Sedang'
+      };
+      appState.questions.push(qObj);
+      renderQuestionsBuilder();
+    }
+
+    function removeQuestionCard(index) {
+      if (appState.questions.length <= 1) {
+        showToast('Minimal harus terdapat 1 butir soal dalam paket.', 'error');
+        return;
+      }
+      syncBuilderInputsToState();
+      appState.questions.splice(index, 1);
+      renderQuestionsBuilder();
+    }
+
+    function onQuestionTypeChange(index, newType) {
+      syncBuilderInputsToState();
+      const q = appState.questions[index];
+      q.jenis = newType;
+      if (newType === 'PG') {
+        if (!Array.isArray(q.opsi) || q.opsi.length < 4) q.opsi = ['', '', '', ''];
+        q.kunci = 'A';
+      } else if (newType === 'PGK') {
+        if (!Array.isArray(q.opsi) || q.opsi.length < 4) q.opsi = ['', '', '', ''];
+        q.kunci = [];
+      } else {
+        q.opsi = [];
+        q.kunci = '';
+      }
+      renderQuestionsBuilder();
+    }
+
+    // Menyimpan nilai input form ke array state sebelum re-render atau submit
+    function syncBuilderInputsToState() {
+      appState.questions.forEach((q, idx) => {
+        const card = document.getElementById(`q-card-${idx}`);
+        if (!card) return;
+
+        q.jenis = card.querySelector('.inp-jenis').value;
+        q.kesulitan = card.querySelector('.inp-kesulitan').value;
+        q.indikator = card.querySelector('.inp-indikator').value;
+        q.stimulus = card.querySelector('.inp-stimulus').value;
+        q.pertanyaan = card.querySelector('.inp-pertanyaan').value;
+        q.pembahasan = card.querySelector('.inp-pembahasan').value;
+
+        if (q.jenis === 'PG') {
+          const optInputs = card.querySelectorAll('.inp-opsi');
+          q.opsi = Array.from(optInputs).map(el => el.value);
+          const radioChecked = card.querySelector(`input[name="kunci_pg_${idx}"]:checked`);
+          q.kunci = radioChecked ? radioChecked.value : 'A';
+        } else if (q.jenis === 'PGK') {
+          const optInputs = card.querySelectorAll('.inp-opsi');
+          q.opsi = Array.from(optInputs).map(el => el.value);
+          const cbChecked = card.querySelectorAll(`input[name="kunci_pgk_${idx}"]:checked`);
+          q.kunci = Array.from(cbChecked).map(el => el.value);
+        } else {
+          q.opsi = [];
+          const textKunci = card.querySelector('.inp-kunci-text');
+          q.kunci = textKunci ? textKunci.value : '';
+        }
+      });
+    }
+
+    function renderQuestionsBuilder() {
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+
+      const letters = ['A', 'B', 'C', 'D'];
+
+      appState.questions.forEach((q, idx) => {
+        let answerAreaHtml = '';
+
+        if (q.jenis === 'PG') {
+          answerAreaHtml = `<div class="form-group"><label class="form-label">Pilihan Jawaban & Pilih 1 Kunci Jawaban *</label>`;
+          letters.forEach((ltr, oIdx) => {
+            const optVal = (q.opsi && q.opsi[oIdx]) ? q.opsi[oIdx] : '';
+            const isChecked = q.kunci === ltr ? 'checked' : '';
+            answerAreaHtml += `
+              <div class="option-row">
+                <input type="radio" name="kunci_pg_${idx}" value="${ltr}" ${isChecked} title="Tandai sebagai kunci jawaban">
+                <span style="font-weight:800; width:24px;">${ltr}.</span>
+                <input type="text" class="form-control inp-opsi" value="${escapeAttr(optVal)}" placeholder="Teks pilihan ${ltr}">
+              </div>
+            `;
+          });
+          answerAreaHtml += `</div>`;
+        } else if (q.jenis === 'PGK') {
+          const kunciArr = Array.isArray(q.kunci) ? q.kunci : [];
+          answerAreaHtml = `<div class="form-group"><label class="form-label">Pilihan Jawaban & Centang Semua Kunci Benar (Bisa lebih dari 1) *</label>`;
+          letters.forEach((ltr, oIdx) => {
+            const optVal = (q.opsi && q.opsi[oIdx]) ? q.opsi[oIdx] : '';
+            const isChecked = kunciArr.includes(ltr) ? 'checked' : '';
+            answerAreaHtml += `
+              <div class="option-row">
+                <input type="checkbox" name="kunci_pgk_${idx}" value="${ltr}" ${isChecked} title="Centang jika benar">
+                <span style="font-weight:800; width:24px;">${ltr}.</span>
+                <input type="text" class="form-control inp-opsi" value="${escapeAttr(optVal)}" placeholder="Teks pernyataan ${ltr}">
+              </div>
+            `;
+          });
+          answerAreaHtml += `</div>`;
+        } else if (q.jenis === 'ISIAN') {
+          answerAreaHtml = `
+            <div class="form-group">
+              <label class="form-label">Kunci Jawaban Singkat *</label>
+              <input type="text" class="form-control inp-kunci-text" value="${escapeAttr(q.kunci)}" placeholder="Masukkan kata/angka kunci jawaban tepat">
+            </div>
+          `;
+        } else if (q.jenis === 'URAIAN') {
+          answerAreaHtml = `
+            <div class="form-group">
+              <label class="form-label">Pedoman / Kunci Jawaban Uraian *</label>
+              <textarea class="form-control inp-kunci-text" rows="2" placeholder="Tuliskan poin-poin kunci jawaban uraian">${escapeHtmlText(q.kunci)}</textarea>
+            </div>
+          `;
+        }
+
+        const cardHtml = `
+          <div class="q-builder-card" id="q-card-${idx}">
+            <div class="q-builder-header">
+              <h3 style="color: var(--primary-purple-dark);">📌 Butir Soal #${idx + 1}</h3>
+              <button type="button" class="btn btn-sm btn-danger" onclick="removeQuestionCard(${idx})">🗑️ Hapus Soal</button>
+            </div>
+
+            <div class="grid-3">
+              <div class="form-group">
+                <label class="form-label">Jenis Soal</label>
+                <select class="form-control inp-jenis" onchange="onQuestionTypeChange(${idx}, this.value)">
+                  <option value="PG" ${q.jenis === 'PG' ? 'selected' : ''}>a. Pilihan Ganda</option>
+                  <option value="PGK" ${q.jenis === 'PGK' ? 'selected' : ''}>b. Pilihan Ganda Kompleks</option>
+                  <option value="ISIAN" ${q.jenis === 'ISIAN' ? 'selected' : ''}>c. Isian Singkat</option>
+                  <option value="URAIAN" ${q.jenis === 'URAIAN' ? 'selected' : ''}>d. Uraian</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Tingkat Kesulitan</label>
+                <select class="form-control inp-kesulitan">
+                  <option value="Mudah" ${q.kesulitan === 'Mudah' ? 'selected' : ''}>Mudah (L1)</option>
+                  <option value="Sedang" ${q.kesulitan === 'Sedang' ? 'selected' : ''}>Sedang (L2)</option>
+                  <option value="Sukar" ${q.kesulitan === 'Sukar' ? 'selected' : ''}>Sukar / HOTS (L3)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Indikator Soal</label>
+                <input type="text" class="form-control inp-indikator" value="${escapeAttr(q.indikator)}" placeholder="Disajikan teks, siswa dapat...">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Stimulus Bacaan / Data / Ilustrasi Teks (Opsional)</label>
+              <textarea class="form-control inp-stimulus" rows="3" placeholder="Tuliskan cerita pendek, tabel teks, atau situasi masalah literasi/numerasi di sini...">${escapeHtmlText(q.stimulus)}</textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Pertanyaan / Pokok Soal *</label>
+              <textarea class="form-control inp-pertanyaan" rows="2" placeholder="Tuliskan pertanyaan soal di sini...">${escapeHtmlText(q.pertanyaan)}</textarea>
+            </div>
+
+            ${answerAreaHtml}
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">Pembahasan Soal</label>
+              <textarea class="form-control inp-pembahasan" rows="2" placeholder="Jelaskan langkah penyelesaian atau alasan jawaban benar...">${escapeHtmlText(q.pembahasan)}</textarea>
+            </div>
+          </div>
+        `;
+        container.insertAdjacentHTML('beforeend', cardHtml);
+      });
+    }
+
+    function previewCurrentPackage() {
+      syncBuilderInputsToState();
+      const judul = document.getElementById('pkgJudul').value || '(Belum ada judul)';
+      const deskripsi = document.getElementById('pkgDeskripsi').value;
+
+      let html = `<p style="margin-bottom:1rem;color:var(--text-muted);">${escapeHtmlText(deskripsi)}</p>`;
+      appState.questions.forEach((q, idx) => {
+        html += `
+          <div style="border:1px solid #E2E8F0; padding:1rem; border-radius:12px; margin-bottom:1rem;">
+            <div style="font-weight:800; color:var(--primary-blue);">Soal ${idx + 1} (${q.jenis} - ${q.kesulitan})</div>
+            ${q.stimulus ? `<div class="stimulus-panel" style="margin-top:0.5rem;">${escapeHtmlText(q.stimulus)}</div>` : ''}
+            <p style="margin:0.5rem 0; font-weight:600;">${escapeHtmlText(q.pertanyaan || '(Pertanyaan kosong)')}</p>
+            ${(q.jenis === 'PG' || q.jenis === 'PGK') ? `
+              <ul style="padding-left:1.25rem; font-size:0.9rem;">
+                ${q.opsi.map((o, i) => `<li><b>${['A','B','C','D'][i]}.</b> ${escapeHtmlText(o)}</li>`).join('')}
+              </ul>
+            ` : ''}
+            <div style="margin-top:0.5rem; font-size:0.85rem; color:#065F46; background:#ECFDF5; padding:6px 10px; border-radius:8px;">
+              <b>Kunci:</b> ${Array.isArray(q.kunci) ? q.kunci.join(', ') : escapeHtmlText(q.kunci)}
+            </div>
+          </div>
+        `;
+      });
+      openModal('👁️ Pratinjau: ' + judul, html);
+    }
+
+    function submitPackage() {
+      syncBuilderInputsToState();
+
+      // Validasi Identitas
+      if (!appState.identitas.namaGuru || !appState.identitas.sekolah || !appState.identitas.kelas) {
+        showToast('Identitas guru belum lengkap! Mengarahkan ke tab Identitas Guru...', 'error');
+        switchTab('identitas');
+        return;
+      }
+
+      const judul = document.getElementById('pkgJudul').value.trim();
+      const deskripsi = document.getElementById('pkgDeskripsi').value.trim();
+      const isPublic = document.getElementById('pkgPublic').value === 'true';
+
+      if (!judul) {
+        showToast('Judul paket soal wajib diisi!', 'error');
+        return;
+      }
+
+      // Validasi setiap soal
+      for (let i = 0; i < appState.questions.length; i++) {
+        const q = appState.questions[i];
+        if (!q.pertanyaan.trim()) {
+          showToast(`Pertanyaan pada Soal #${i + 1} masih kosong!`, 'error');
+          return;
+        }
+        if ((q.jenis === 'PG' || q.jenis === 'PGK') && q.opsi.some(o => !o.trim())) {
+          showToast(`Semua pilihan jawaban (A-D) pada Soal #${i + 1} wajib diisi!`, 'error');
+          return;
+        }
+        if (q.jenis === 'PGK' && (!Array.isArray(q.kunci) || q.kunci.length === 0)) {
+          showToast(`Pilih minimal 1 kunci jawaban benar pada Soal PG Kompleks #${i + 1}!`, 'error');
+          return;
+        }
+        if ((q.jenis === 'ISIAN' || q.jenis === 'URAIAN') && !String(q.kunci).trim()) {
+          showToast(`Kunci jawaban pada Soal #${i + 1} wajib diisi!`, 'error');
+          return;
+        }
+      }
+
+      const payload = {
+        identitas: appState.identitas,
+        paket: { judul, deskripsi, isPublic },
+        questions: appState.questions
+      };
+
+      if (appState.editMode.active) {
+        showLoading('Memperbarui paket soal di Google Sheets...');
+        google.script.run
+          .withSuccessHandler(res => {
+            hideLoading();
+            if (res.status === 'success') {
+              showToast(res.message, 'success');
+              resetGeneratorMode();
+            } else {
+              showToast(res.message, 'error');
+            }
+          })
+          .withFailureHandler(err => {
+            hideLoading();
+            showToast('Error: ' + err.message, 'error');
+          })
+          .updatePackage(appState.editMode.idPaket, appState.editMode.kodeEdit, payload);
+      } else {
+        showLoading('Menyimpan paket soal ke database...');
+        google.script.run
+          .withSuccessHandler(res => {
+            hideLoading();
+            if (res.status === 'success') {
+              showToast(res.message, 'success');
+              openModal('🎉 Paket Soal Berhasil Disimpan!', `
+                <div style="text-align:center; padding: 1rem 0;">
+                  <p style="margin-bottom:1rem;">Simpan baik-baik <b>ID Paket</b> dan <b>Kode Edit</b> di bawah ini:</p>
+                  <div style="background:#EFF6FF; border:2px dashed #2563EB; padding:1rem; border-radius:12px; margin-bottom:1rem;">
+                    <div style="font-size:0.85rem; color:var(--text-muted);">ID PAKET (Bagikan ke Siswa / Cetak PDF)</div>
+                    <div style="font-size:1.75rem; font-weight:900; color:var(--primary-blue); letter-spacing:1px;">${res.idPaket}</div>
+                    <hr style="margin:0.75rem 0; border:none; border-top:1px solid #BFDBFE;">
+                    <div style="font-size:0.85rem; color:var(--text-muted);">KODE EDIT GURU (Rahasia - Untuk Edit/Hapus Paket)</div>
+                    <div style="font-size:1.5rem; font-weight:900; color:var(--primary-purple); letter-spacing:2px;">${res.kodeEdit}</div>
+                  </div>
+                  <div style="display:flex; justify-content:center; gap:0.5rem; flex-wrap:wrap;">
+                    <button class="btn btn-primary btn-sm" onclick="closeModal(); goStudentWithId('${res.idPaket}')">🎓 Uji Coba Mode Siswa</button>
+                    <button class="btn btn-yellow btn-sm" onclick="closeModal(); goExportWithId('${res.idPaket}')">🖨️ Cetak PDF</button>
+                  </div>
+                </div>
+              `);
+            } else {
+              showToast(res.message, 'error');
+            }
+          })
+          .withFailureHandler(err => {
+            hideLoading();
+            showToast('Error: ' + err.message, 'error');
+          })
+          .savePackage(payload);
+      }
+    }
+
+    function loadPackageForEdit() {
+      const idPaket = document.getElementById('editLookupId').value.trim().toUpperCase();
+      const kodeEdit = document.getElementById('editLookupCode').value.trim();
+
+      if (!idPaket || !kodeEdit) {
+        showToast('Masukkan ID Paket dan Kode Edit!', 'error');
+        return;
+      }
+
+      showLoading('Mengambil data paket soal...');
+      google.script.run
+        .withSuccessHandler(res => {
+          hideLoading();
+          if (res.status === 'success') {
+            // Isi state identitas & soal
+            const p = res.paket;
+            appState.identitas = {
+              namaGuru: p.namaGuru,
+              sekolah: p.sekolah,
+              kelas: p.kelas,
+              fase: p.fase,
+              semester: p.semester,
+              mapel: p.mapel,
+              materi: p.materi
+            };
+            document.getElementById('idtNamaGuru').value = p.namaGuru;
+            document.getElementById('idtSekolah').value = p.sekolah;
+            document.getElementById('idtKelas').value = p.kelas;
+            document.getElementById('idtFase').value = p.fase;
+            document.getElementById('idtSemester').value = p.semester;
+            document.getElementById('idtMapel').value = p.mapel;
+            document.getElementById('idtMateri').value = p.materi;
+
+            document.getElementById('pkgJudul').value = p.judul;
+            document.getElementById('pkgDeskripsi').value = p.deskripsi;
+            document.getElementById('pkgPublic').value = p.isPublic ? 'true' : 'false';
+
+            appState.questions = res.questions;
+            appState.editMode = { active: true, idPaket: p.idPaket, kodeEdit: kodeEdit };
+
+            document.getElementById('genSectionTitle').innerText = `✏️ Edit Paket: ${p.idPaket}`;
+            document.getElementById('btnCancelEdit').style.display = 'inline-flex';
+
+            renderQuestionsBuilder();
+            switchTab('generator');
+            showToast('Paket dimuat. Silakan ubah soal lalu klik Simpan.', 'info');
+          } else {
+            showToast(res.message, 'error');
+          }
+        })
+        .withFailureHandler(err => {
+          hideLoading();
+          showToast('Error: ' + err.message, 'error');
+        })
+        .getPackageById(idPaket);
+    }
+
+    function resetGeneratorMode() {
+      appState.editMode = { active: false, idPaket: '', kodeEdit: '' };
+      document.getElementById('genSectionTitle').innerText = '✨ Generator Paket Soal';
+      document.getElementById('btnCancelEdit').style.display = 'none';
+      document.getElementById('pkgJudul').value = '';
+      document.getElementById('pkgDeskripsi').value = '';
+      appState.questions = [];
+      addQuestionCard();
+    }
+
+    function confirmDeletePackage() {
+      const idPaket = document.getElementById('editLookupId').value.trim().toUpperCase();
+      const kodeEdit = document.getElementById('editLookupCode').value.trim();
+      if (!idPaket || !kodeEdit) {
+        showToast('Masukkan ID Paket dan Kode Edit untuk menghapus!', 'error');
+        return;
+      }
+      if (!confirm(`Yakin ingin menghapus permanen paket ${idPaket}?`)) return;
+
+      showLoading('Menghapus paket soal...');
+      google.script.run
+        .withSuccessHandler(res => {
+          hideLoading();
+          if (res.status === 'success') {
+            showToast(res.message, 'success');
+            document.getElementById('editLookupId').value = '';
+            document.getElementById('editLookupCode').value = '';
+          } else {
+            showToast(res.message, 'error');
+          }
+        })
+        .withFailureHandler(err => {
+          hideLoading();
+          showToast('Error: ' + err.message, 'error');
+        })
+        .deletePackage(idPaket, kodeEdit);
+    }
+
+    // ==========================================
+    // 4. PAKET PUBLIK
+    // ==========================================
+    function loadPublicPackages() {
+      showLoading('Memuat paket soal publik...');
+      google.script.run
+        .withSuccessHandler(res => {
+          hideLoading();
+          if (res.status === 'success') {
+            appState.publicPackagesCache = res.data;
+            applyPublicFilters();
+          } else {
+            showToast(res.message, 'error');
+          }
+        })
+        .withFailureHandler(err => {
+          hideLoading();
+          showToast('Gagal memuat paket publik: ' + err.message, 'error');
+        })
+        .getPublicPackages();
+    }
+
+    function applyPublicFilters() {
+      const fKelas = document.getElementById('filterKelas').value;
+      const fFase = document.getElementById('filterFase').value;
+      const fMapel = document.getElementById('filterMapel').value.toLowerCase();
+
+      const filtered = appState.publicPackagesCache.filter(p => {
+        const matchKelas = !fKelas || p.kelas === fKelas;
+        const matchFase = !fFase || p.fase === fFase;
+        const matchMapel = !fMapel || p.mapel.toLowerCase().includes(fMapel) || p.judul.toLowerCase().includes(fMapel) || p.materi.toLowerCase().includes(fMapel);
+        return matchKelas && matchFase && matchMapel;
+      });
+
+      const grid = document.getElementById('publicPackagesGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="color:var(--text-muted); grid-column:1/-1; text-align:center; padding:2rem;">Belum ada paket soal publik yang sesuai filter.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <div class="pkg-card">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem; margin-bottom:0.5rem;">
+              <span class="tag tag-blue">Kelas ${p.kelas} &bull; Fase ${p.fase}</span>
+              <span class="tag tag-yellow">${p.idPaket}</span>
+            </div>
+            <h3 style="color:var(--primary-blue-dark); margin-bottom:0.35rem;">${escapeHtmlText(p.judul)}</h3>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.75rem;">${escapeHtmlText(p.deskripsi || p.materi)}</p>
+            <div style="font-size:0.82rem; color:var(--text-dark); margin-bottom:1rem;">
+              <div>📘 <b>Mapel:</b> ${escapeHtmlText(p.mapel)}</div>
+              <div>👩‍🏫 <b>Penyusun:</b> ${escapeHtmlText(p.namaGuru)} (${escapeHtmlText(p.sekolah)})</div>
+              <div>📝 <b>Jumlah:</b> ${p.jumlahSoal} Butir Soal</div>
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.4rem; border-top:1px solid #F1F5F9; padding-top:0.75rem;">
+            <button class="btn btn-sm btn-primary" onclick="goStudentWithId('${p.idPaket}')">🎓 Kerjakan</button>
+            <button class="btn btn-sm btn-yellow" onclick="clonePublicPackage('${p.idPaket}')">📋 Salin & Kembangkan</button>
+            <button class="btn btn-sm btn-outline" onclick="goExportWithId('${p.idPaket}')">🖨️ PDF</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function clonePublicPackage(idPaket) {
+      showLoading('Menyalin paket soal untuk dikembangkan...');
+      google.script.run
+        .withSuccessHandler(res => {
+          hideLoading();
+          if (res.status === 'success') {
+            resetGeneratorMode();
+            const p = res.paket;
+            document.getElementById('pkgJudul').value = p.judul + ' (Salinan)';
+            document.getElementById('pkgDeskripsi').value = p.deskripsi;
+            appState.questions = res.questions;
+            renderQuestionsBuilder();
+            switchTab('generator');
+            showToast('Paket berhasil disalin! Pastikan Identitas Guru Anda sudah diisi sebelum menyimpan.', 'success');
+          } else {
+            showToast(res.message, 'error');
+          }
+        })
+        .withFailureHandler(err => {
+          hideLoading();
+          showToast('Error: ' + err.message, 'error');
+        })
+        .getPackageById(idPaket);
+    }
+
+    function goStudentWithId(idPaket) {
+      document.getElementById('stuIdPaket').value = idPaket;
+      switchTab('siswa');
+    }
+
+    function goExportWithId(idPaket) {
+      document.getElementById('exportIdPaket').value = idPaket;
+      switchTab('ekspor');
+    }
+
+    // ==========================================
+    // 5. MODE SISWA INTERAKTIF
+    // ==========================================
+    function startStudentQuiz() {
+      const idPaket = document.getElementById('stuIdPaket').value.trim().toUpperCase();
+      const namaSiswa = document.getElementById('stuNama').value.trim();
+      const kelasSiswa = document.getElementById('stuKelas').value.trim();
+
+      if (!idPaket || !namaSiswa || !kelasSiswa) {
+        showToast('Harap isi ID Paket, Nama Siswa, dan Kelas!', 'error');
+        return;
+      }
+
+      showLoading('Memuat soal ujian interaktif...');
+      google.script.run
+        .withSuccessHandler(res => {
+          hideLoading();
+          if (res.status === 'success') {
+            if (!res.questions || res.questions.length === 0) {
+              showToast('Paket ini belum memiliki soal.', 'error');
+              return;
+            }
+            appState.studentSession = {
+              paket: res.paket,
+              questions: res.questions,
+              namaSiswa: namaSiswa,
+              kelasSiswa: kelasSiswa,
+              currentIndex: 0,
+              answers: {}
+            };
+
+            document.getElementById('studentLobby').style.display = 'none';
+            document.getElementById('studentResultArea').style.display = 'none';
+            document.getElementById('studentQuizArea').style.display = 'block';
+
+            document.getElementById('quizPkgTitle').innerText = res.paket.judul;
+            document.getElementById('quizStudentMeta').innerText = `Siswa: ${namaSiswa} | Kelas: ${kelasSiswa} | Mapel: ${res.paket.mapel}`;
+
+            renderQuizQuestion();
+          } else {
+            showToast(res.message, 'error');
+          }
+        })
+        .withFailureHandler(err => {
+          hideLoading();
+          showToast('Error: ' + err.message, 'error');
+        })
+        .getPackageById(idPaket);
+    }
+
+    function renderQuizQuestion() {
+      const sess = appState.studentSession;
+      const idx = sess.currentIndex;
+      const total = sess.questions.length;
+      const q = sess.questions[idx];
+
+      // Update Progres
+      const answeredCount = Object.keys(sess.answers).filter(k => {
+        const val = sess.answers[k];
+        return Array.isArray(val) ? val.length > 0 : String(val).trim() !== '';
+      }).length;
+      const pct = Math.round((answeredCount / total) * 100);
+      document.getElementById('quizProgressText').innerText = `Terjawab: ${answeredCount} / ${total} (${pct}%)`;
+      document.getElementById('quizProgressBar').style.width = pct + '%';
+
+      // Render Nomor Navigasi
+      const navGrid = document.getElementById('quizNavGrid');
+      navGrid.innerHTML = sess.questions.map((_, i) => {
+        const ans = sess.answers[i];
+        const isAns = Array.isArray(ans) ? ans.length > 0 : (ans !== undefined && String(ans).trim() !== '');
+        return `<button class="q-num-btn ${i === idx ? 'current' : ''} ${isAns ? 'answered' : ''}" onclick="jumpToQuiz(${i})">${i + 1}</button>`;
+      }).join('');
+
+      // Render Soal Aktif
+      const letters = ['A', 'B', 'C', 'D'];
+      const currentAns = sess.answers[idx];
+      let inputHtml = '';
+
+      if (q.jenis === 'PG') {
+        inputHtml = q.opsi.map((opt, oIdx) => {
+          const ltr = letters[oIdx];
+          const checked = currentAns === ltr ? 'checked' : '';
+          return `
+            <label class="student-option-label">
+              <input type="radio" name="stu_ans" value="${ltr}" ${checked} onchange="recordStudentAnswer(${idx}, '${ltr}')">
+              <span><b>${ltr}.</b> ${escapeHtmlText(opt)}</span>
+            </label>
+          `;
+        }).join('');
+      } else if (q.jenis === 'PGK') {
+        const ansArr = Array.isArray(currentAns) ? currentAns : [];
+        inputHtml = `<p style="font-size:0.85rem;color:var(--primary-purple);font-weight:700;margin-bottom:0.5rem;">* Pilih lebih dari satu jawaban yang benar:</p>`;
+        inputHtml += q.opsi.map((opt, oIdx) => {
+          const ltr = letters[oIdx];
+          const checked = ansArr.includes(ltr) ? 'checked' : '';
+          return `
+            <label class="student-option-label">
+              <input type="checkbox" value="${ltr}" ${checked} onchange="recordStudentPgkAnswer(${idx}, '${ltr}', this.checked)">
+              <span><b>${ltr}.</b> ${escapeHtmlText(opt)}</span>
+            </label>
+          `;
+        }).join('');
+      } else if (q.jenis === 'ISIAN') {
+        inputHtml = `
+          <div class="form-group">
+            <label class="form-label">Ketik Jawaban Singkatmu:</label>
+            <input type="text" class="form-control" value="${escapeAttr(currentAns || '')}" oninput="recordStudentAnswer(${idx}, this.value)" placeholder="Tulis jawaban di sini...">
+          </div>
+        `;
+      } else if (q.jenis === 'URAIAN') {
+        inputHtml = `
+          <div class="form-group">
+            <label class="form-label">Tuliskan Jawaban Uraianmu:</label>
+            <textarea class="form-control" rows="4" oninput="recordStudentAnswer(${idx}, this.value)" placeholder="Jelaskan jawabanmu secara lengkap...">${escapeHtmlText(currentAns || '')}</textarea>
+          </div>
+        `;
+      }
+
+      document.getElementById('quizQuestionBox').innerHTML = `
+        <div style="display:flex; justify-content:space-between; margin-bottom:0.75rem;">
+          <span class="tag tag-blue">Soal Nomor ${idx + 1} dari ${total}</span>
+          <span class="tag tag-yellow">${q.jenis}</span>
+        </div>
+        ${q.stimulus ? `<div class="stimulus-panel">${escapeHtmlText(q.stimulus)}</div>` : ''}
+        <div style="font-size:1.1rem; font-weight:700; margin-bottom:1.25rem; white-space:pre-wrap;">${escapeHtmlText(q.pertanyaan)}</div>
+        <div>${inputHtml}</div>
+      `;
+
+      // Tombol Navigasi Bawah
+      document.getElementById('btnQuizPrev').disabled = (idx === 0);
+      if (idx === total - 1) {
+        document.getElementById('btnQuizNext').style.display = 'none';
+        document.getElementById('btnQuizFinish').style.display = 'inline-flex';
+      } else {
+        document.getElementById('btnQuizNext').style.display = 'inline-flex';
+        document.getElementById('btnQuizFinish').style.display = 'none';
+      }
+    }
+
+    function recordStudentAnswer(idx, value) {
+      appState.studentSession.answers[idx] = value;
+      // Update warna tombol navigasi tanpa re-render input teks
+      const navBtns = document.querySelectorAll('#quizNavGrid .q-num-btn');
+      if (navBtns[idx]) {
+        if (String(value).trim() !== '') navBtns[idx].classList.add('answered');
+        else navBtns[idx].classList.remove('answered');
+      }
+    }
+
+    function recordStudentPgkAnswer(idx, ltr, isChecked) {
+      let arr = Array.isArray(appState.studentSession.answers[idx]) ? [...appState.studentSession.answers[idx]] : [];
+      if (isChecked && !arr.includes(ltr)) arr.push(ltr);
+      if (!isChecked) arr = arr.filter(x => x !== ltr);
+      arr.sort();
+      appState.studentSession.answers[idx] = arr;
+      renderQuizQuestion();
+    }
+
+    function navigateQuiz(step) {
+      const nextIdx = appState.studentSession.currentIndex + step;
+      if (nextIdx >= 0 && nextIdx < appState.studentSession.questions.length) {
+        appState.studentSession.currentIndex = nextIdx;
+        renderQuizQuestion();
+      }
+    }
+
+    function jumpToQuiz(idx) {
+      appState.studentSession.currentIndex = idx;
+      renderQuizQuestion();
+    }
+
+    function finishStudentQuiz() {
+      const sess = appState.studentSession;
+      if (!confirm('Apakah kamu yakin sudah selesai dan ingin mengumpulkan jawaban?')) return;
+
+      let benar = 0;
+      let salah = 0;
+      const reviewItems = [];
+
+      sess.questions.forEach((q, idx) => {
+        const userAns = sess.answers[idx];
+        let isCorrect = false;
+        let userAnsDisplay = '(Tidak dijawab)';
+        let kunciDisplay = '';
+
+        if (q.jenis === 'PG') {
+          userAnsDisplay = userAns || '(Tidak dijawab)';
+          kunciDisplay = String(q.kunci).trim();
+          isCorrect = (String(userAns || '').trim().toUpperCase() === kunciDisplay.toUpperCase());
+        } else if (q.jenis === 'PGK') {
+          const uArr = Array.isArray(userAns) ? [...userAns].sort() : [];
+          const kArr = Array.isArray(q.kunci) ? [...q.kunci].sort() : [];
+          userAnsDisplay = uArr.length > 0 ? uArr.join(', ') : '(Tidak dijawab)';
+          kunciDisplay = kArr.join(', ');
+          isCorrect = (JSON.stringify(uArr) === JSON.stringify(kArr));
+        } else if (q.jenis === 'ISIAN') {
+          userAnsDisplay = userAns || '(Tidak dijawab)';
+          kunciDisplay = String(q.kunci).trim();
+          isCorrect = (String(userAns || '').trim().toLowerCase() === kunciDisplay.toLowerCase());
+        } else if (q.jenis === 'URAIAN') {
+          userAnsDisplay = userAns || '(Tidak dijawab)';
+          kunciDisplay = String(q.kunci).trim();
+          // Untuk uraian, dianggap benar jika siswa menjawab substantif (minimal 3 karakter) untuk penilaian otomatis awal
+          isCorrect = (String(userAns || '').trim().length >= 3);
+        }
+
+        if (isCorrect) benar++;
+        else salah++;
+
+        reviewItems.push({
+          no: idx + 1,
+          pertanyaan: q.pertanyaan,
+          userAnsDisplay,
+          kunciDisplay,
+          isCorrect,
+          pembahasan: q.pembahasan
+        });
+      });
+
+      const total = sess.questions.length;
+      const skor = Math.round((benar / total) * 100);
+
+      // Simpan ke Backend Google Sheets
+      showLoading('Menyimpan hasil pengerjaan ke database...');
+      google.script.run
+        .withSuccessHandler(res => {
+          hideLoading();
+          if (res.status === 'success') {
+            showToast('Nilai berhasil tercatat!', 'success');
+          } else {
+            showToast(res.message, 'error');
+          }
+          displayStudentResult(skor, benar, salah, reviewItems);
+        })
+        .withFailureHandler(err => {
+          hideLoading();
+          showToast('Gagal menyimpan ke server, menampilkan hasil lokal.', 'error');
+          displayStudentResult(skor, benar, salah, reviewItems);
+        })
+        .saveStudentResult({
+          idPaket: sess.paket.idPaket,
+          namaPaket: sess.paket.judul,
+          namaSiswa: sess.namaSiswa,
+          kelasSiswa: sess.kelasSiswa,
+          skor: skor,
+          jumlahBenar: benar,
+          jumlahSalah: salah,
+          detailJawaban: reviewItems
+        });
+    }
+
+    function displayStudentResult(skor, benar, salah, reviewItems) {
+      document.getElementById('studentQuizArea').style.display = 'none';
+      document.getElementById('studentResultArea').style.display = 'block';
+
+      document.getElementById('resScoreBig').innerText = skor;
+      document.getElementById('resSummaryText').innerText = `Jawaban Benar: ${benar} | Jawaban Salah: ${salah} dari total ${benar + salah} soal.`;
+
+      document.getElementById('resReviewList').innerHTML = reviewItems.map(item => `
+        <div style="border:1.5px solid ${item.isCorrect ? '#6EE7B7' : '#FCA5A5'}; background:${item.isCorrect ? '#ECFDF5' : '#FEF2F2'}; padding:1rem; border-radius:12px; margin-bottom:0.85rem;">
+          <div style="font-weight:800; color:${item.isCorrect ? '#065F46' : '#991B1B'};">
+            Soal #${item.no} — ${item.isCorrect ? '✅ Benar' : '❌ Kurang Tepat'}
+          </div>
+          <p style="margin:0.4rem 0; font-weight:600;">${escapeHtmlText(item.pertanyaan)}</p>
+          <div style="font-size:0.9rem;">
+            <div><b>Jawaban Kamu:</b> ${escapeHtmlText(item.userAnsDisplay)}</div>
+            <div><b>Kunci Jawaban:</b> ${escapeHtmlText(item.kunciDisplay)}</div>
+            ${item.pembahasan ? `<div style="margin-top:4px; color:#334155;"><b>Pembahasan:</b> ${escapeHtmlText(item.pembahasan)}</div>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function resetStudentMode() {
+      document.getElementById('studentResultArea').style.display = 'none';
+      document.getElementById('studentQuizArea').style.display = 'none';
+      document.getElementById('studentLobby').style.display = 'block';
+    }
+
+    // ==========================================
+    // 6. HASIL BELAJAR
+    // ==========================================
+    function loadStudentResults() {
+      const filterId = document.getElementById('filterHasilPaket').value.trim();
+      showLoading('Memuat rekap hasil belajar siswa...');
+      google.script.run
+        .withSuccessHandler(res => {
+          hideLoading();
+          const tbody = document.getElementById('resultsTableBody');
+          if (res.status === 'success') {
+            if (res.data.length === 0) {
+              tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);">Belum ada data hasil pengerjaan siswa.</td></tr>`;
+              return;
+            }
+            tbody.innerHTML = res.data.map((r, i) => `
+              <tr>
+                <td>${i + 1}</td>
+                <td><b>${escapeHtmlText(r.namaSiswa)}</b></td>
+                <td>${escapeHtmlText(r.kelasSiswa)}</td>
+                <td>${escapeHtmlText(r.namaPaket)} <span class="tag tag-blue">${r.idPaket}</span></td>
+                <td><span style="color:#059669;font-weight:700;">${r.jumlahBenar} B</span> / <span style="color:#DC2626;">${r.jumlahSalah} S</span></td>
+                <td><span class="tag ${r.skor >= 75 ? 'tag-green' : 'tag-yellow'}" style="font-size:0.9rem;">${r.skor}</span></td>
+                <td style="font-size:0.82rem;color:var(--text-muted);">${escapeHtmlText(r.tanggalKerja)}</td>
+              </tr>
+            `).join('');
+          } else {
+            showToast(res.message, 'error');
+          }
+        })
+        .withFailureHandler(err => {
+          hideLoading();
+          showToast('Error: ' + err.message, 'error');
+        })
+        .getStudentResults(filterId);
+    }
+
+    // ==========================================
+    // 7. EKSPOR PDF
+    // ==========================================
+    function triggerExportPdf(mode) {
+      const idPaket = document.getElementById('exportIdPaket').value.trim().toUpperCase();
+      if (!idPaket) {
+        showToast('Masukkan ID Paket Soal terlebih dahulu!', 'error');
+        return;
+      }
+
+      showLoading('Membuat file PDF dan menyimpannya ke Google Drive...');
+      google.script.run
+        .withSuccessHandler(res => {
+          hideLoading();
+          if (res.status === 'success') {
+            showToast(res.message, 'success');
+            const box = document.getElementById('exportResultBox');
+            box.style.display = 'block';
+            document.getElementById('exportFileName').innerText = `Nama File: ${res.fileName}`;
+            document.getElementById('exportDownloadLink').href = res.pdfUrl;
+          } else {
+            showToast(res.message, 'error');
+          }
+        })
+        .withFailureHandler(err => {
+          hideLoading();
+          showToast('Error: ' + err.message, 'error');
+        })
+        .exportQuestionsToPdf(idPaket, mode);
+    }
+
+    // ==========================================
+    // SECURITY ESCAPE HELPERS
+    // ==========================================
+    function escapeHtmlText(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function escapeAttr(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
